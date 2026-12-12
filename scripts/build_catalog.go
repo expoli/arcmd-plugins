@@ -53,7 +53,7 @@ type catalogIndex struct {
 
 func main() {
 	outDir := flag.String("out", "dist", "output directory for zips, index.json, and releases.tsv")
-	baseURL := flag.String("base-url", "https://github.com/Ciao1019/arcmd-plugins/releases/download", "release download base URL")
+	baseURL := flag.String("base-url", "https://github.com/expoli/arcmd-plugins/releases/download", "release download base URL")
 	flag.Parse()
 
 	if err := run(*outDir, strings.TrimRight(*baseURL, "/")); err != nil {
@@ -150,6 +150,22 @@ func run(outDir, baseURL string) error {
 		}
 		if err := add(man.Main, wasmBytes); err != nil {
 			return err
+		}
+		// Keep bundled asset licenses and installation instructions with the binary.
+		for _, name := range []string{"README.md", "LICENSE", "LICENSE.txt", "FONT-LICENSE.txt", "THIRD_PARTY_NOTICES.md"} {
+			data, err := os.ReadFile(filepath.Join(dir, name))
+			if os.IsNotExist(err) {
+				continue
+			}
+			if err != nil {
+				return fmt.Errorf("read %s/%s: %w", dir, name, err)
+			}
+			if len(data) > 1<<20 {
+				return fmt.Errorf("%s/%s exceeds the documentation size limit", dir, name)
+			}
+			if err := add(name, data); err != nil {
+				return err
+			}
 		}
 		if err := zw.Close(); err != nil {
 			return err
