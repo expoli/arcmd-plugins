@@ -39,7 +39,9 @@ jobs:
           go vet ./...
           go test -v ./...
       - name: Build WASM plugins and catalog index
-        run: go run ./scripts/build_catalog.go
+        env:
+          PLUGIN_RELEASE_BASE_URL: https://github.com/${{ github.repository }}/releases/download
+        run: go run ./scripts/build_catalog.go -base-url "$PLUGIN_RELEASE_BASE_URL"
       - name: Publish immutable plugin releases and rolling catalog
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,7 +78,7 @@ jobs:
               gh release create "$tag" "dist/$zipfile" \
                 --target "$release_commit" \
                 --title "$id v$version" \
-                --notes "Official ArcMD plugin release: $id v$version (sha256: \`$sha\`)" \
+                --notes "ArcMD community plugin release from $GH_REPO: $id v$version (sha256: \`$sha\`)" \
                 --latest=false
             fi
           done < dist/releases.tsv
