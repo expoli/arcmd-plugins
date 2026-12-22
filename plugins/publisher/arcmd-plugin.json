@@ -1,0 +1,63 @@
+{
+  "id": "dev.arcmd.publisher",
+  "name": "文章发布助手",
+  "version": "0.1.1",
+  "description": "公众号内联排版与草稿、小红书 PNG 卡片导出",
+  "author": "expoli",
+  "homepage": "https://github.com/expoli/arcmd-plugins/tree/feat/publisher/plugins/publisher",
+  "license": "MIT",
+  "engine": "0.8.4",
+  "runtime": "wasm",
+  "main": "plugin.wasm",
+  "icon": "send",
+  "permissions": [
+    "document:read",
+    "space:read",
+    "network",
+    "secrets",
+    "ui:panel",
+    "clipboard:write"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "preview",
+        "title": "发布助手：公众号预览",
+        "when": "document",
+        "primary": true
+      },
+      {
+        "id": "copy",
+        "title": "发布助手：复制公众号排版",
+        "when": "document"
+      },
+      {
+        "id": "save-draft",
+        "title": "发布助手：保存公众号草稿",
+        "when": "document"
+      },
+      {
+        "id": "preview-cards",
+        "title": "发布助手：小红书分页预览",
+        "when": "document"
+      },
+      {
+        "id": "export-png",
+        "title": "发布助手：导出小红书 PNG ZIP",
+        "when": "document"
+      }
+    ],
+    "settings": [
+      {
+        "id": "appId",
+        "title": "公众号 AppID",
+        "type": "secret"
+      },
+      {
+        "id": "appSecret",
+        "title": "公众号 AppSecret",
+        "type": "secret"
+      }
+    ]
+  }
+}
